@@ -12,7 +12,11 @@ private def bonds (c d : Row) : Prop :=
       (c j.castSucc ≠ d j.succ ∧ (c j.castSucc).val + (d j.succ).val ≠ 7) ∧
       (c j.succ ≠ d j.castSucc ∧ (c j.succ).val + (d j.castSucc).val ≠ 7))
 
-private def Normal {n : ℕ} (A : Fin n × Fin 4 → Fin 8) : Prop :=
+private instance (c : Row) : Decidable (rowLegal c) := inferInstanceAs (Decidable (∀ _, _ ∧ _))
+private instance (c d : Row) : Decidable (bonds c d) :=
+  inferInstanceAs (Decidable ((∀ _, _ ∧ _) ∧ (∀ _, (_ ∧ _) ∧ (_ ∧ _))))
+
+private def hardinA233164Normal {n : ℕ} (A : Fin n × Fin 4 → Fin 8) : Prop :=
   ∀ p,
     ((A p = 2 ∨ A p = 3 ∨ A p = 4 ∨ A p = 5 ∨ A p = 6) →
       ∃ q, 4*q.1.val + q.2.val < 4*p.1.val + p.2.val ∧ A q = 1) ∧
@@ -24,9 +28,9 @@ private def Legal {n : ℕ} (A : Fin n × Fin 4 → Fin 8) : Prop :=
   (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧
   (∀ i, rowLegal (fun j => A (i,j))) ∧
   (∀ (i : Fin n) (h : i.val+1<n), bonds (fun j => A (i,j))
-    (fun j => A (⟨i.val+1,h⟩,j))) ∧ Normal A
+    (fun j => A (⟨i.val+1,h⟩,j))) ∧ hardinA233164Normal A
 
-private instance {n : ℕ} (A : Fin n × Fin 4 → Fin 8) : Decidable (Normal A) :=
+private instance {n : ℕ} (A : Fin n × Fin 4 → Fin 8) : Decidable (hardinA233164Normal A) :=
   inferInstanceAs (Decidable (∀ _, (_ → _) ∧ (_ → _) ∧ (_ → _)))
 private instance {n : ℕ} (A : Fin n × Fin 4 → Fin 8) : Decidable (Legal A) :=
   inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
