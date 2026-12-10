@@ -24,6 +24,30 @@
           "value": "这些公式给出了任意高度下的四列数组计数，邻接限制采用王步规则，颜色按规定的逐行顺序规范化。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero index contributes zero through the impossible corner witness. The closed form starts at two, the recurrence at four, and all comparisons are between in-bounds cells.",
+        "correspondence": {
+          "conclusion": "The Lean proposition conjoins the values at heights one through three, the natural closed form, the integer recurrence and the equality of rational formal power series.",
+          "correspondence": "The frozen text and Lean agree on the finite coordinate domains, strict ordered witnesses, all index cutoffs and the constants and signs in each formula.",
+          "definitions": "Fin n × Fin 4 → Fin 8 describes the literal arrays. Legal combines top-left zero, all free-boundary king-neighbour conditions and strict row-major precedence.",
+          "hypotheses": "The OEIS count is at positive natural heights. The closed form uses n > 1, the integer recurrence uses n > 3 and the rational generating series uses the zero extension.",
+          "reviewer": "site-review-mirrbLwyzNA343JucNjYa7lOSYl2A3qgwefTlTKgzQ8",
+          "scope": "The fixed dossier records the preregistered literal four-column A233164 conjunction. Its explicit strict-earlier interpretation is adopted here. Original-enumerator clarification remains unavailable. A233168 is identified as the parent table by the OEIS cross-reference.",
+          "source_statement": "The OEIS A233164 description, offset, listed values and FORMULA block supply the count and formula components. TrureTuring issue #28747 and the fixed dossier give the literal-convention conjunction."
+        },
+        "dependencies": "The mathematical correspondence uses Mathlib finite cardinality and rational power series. Frozen Target.lean lines 6–13 and 29–32 require server elaboration of Legal: the pinned upstream lines 56–58 supply two additional Decidable instances. The direct citation also requires type matching of both finite counts in problem-repository CI.",
+        "domains": "Array indices and counts are natural, cells are finite coordinates and colours range from zero through seven. The recurrence is in ℤ and the series is in ℚ[[X]].",
+        "evidence": {
+          "audit_sha256": "8e535bbd35c94f178e2055cb570602b5ee8e5b95015ec9fc099c19278c551c47",
+          "owner_pull_request": 1,
+          "proposal_sha256": "860ed91812e2da606d9b811d15657af05a8c0487f763da6fc55bce12cfe671cc"
+        },
+        "nonvacuity": "At any positive height, alternate the rows (0,1,0,1) and (2,3,2,3), beginning with the former. Every adjacent pair differs and has sum at most five, and the initial 1 and the first 2 in the second row supply the required earlier witnesses.",
+        "preparer": "site-publication-c5d95d5267840630439a153d54a956b5c85f45f6",
+        "reviewer": "site-review-mirrbLwyzNA343JucNjYa7lOSYl2A3qgwefTlTKgzQ8",
+        "source_sha256": "054db7f338d001200420bbe6444825e1bce196bb5d746211a229caa799b9d396",
+        "target_digest": "849d32a690e4aab682d05006101d57684fa8f6cb4d2a1140fd52a6c9c23e8d0b"
+      },
       "source": {
         "authors": [
           "R. H. Hardin",
@@ -35,7 +59,7 @@
         "revision": "c5d95d5267840630439a153d54a956b5c85f45f6",
         "sha256": "054db7f338d001200420bbe6444825e1bce196bb5d746211a229caa799b9d396"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "849d32a690e4aab682d05006101d57684fa8f6cb4d2a1140fd52a6c9c23e8d0b"
     }
   }
