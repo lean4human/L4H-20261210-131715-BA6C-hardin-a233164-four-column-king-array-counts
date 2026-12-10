@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-131715-BA6C-hardin-a233164-four-column-king-array-counts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 4$ arrays with entries in $\\{0,\\ldots,7\\}$ that satisfy the following conditions.\n\n- The top-left entry is $0$.\n- Entries in cells adjacent horizontally, vertically, or along either diagonal are distinct and do not sum to $7$.\n- Read the rows from top to bottom and each row from left to right. Every occurrence of $2$, $3$, $4$, $5$ or $6$ has a $1$ strictly earlier in this order. Every occurrence of $3$, $4$ or $5$ has a $2$ strictly earlier, and every occurrence of $4$ has a $3$ strictly earlier.\n\nAre all of the following true for these counts?\n\n- $a(1)=11$, $a(2)=64$ and $a(3)=1280$.\n- For every natural number $n>1$,\n  $$a(n)=4^{2n-3}(2^n+12).$$\n- For every natural number $n>3$, the following equality holds in $\\mathbb{Z}$.\n  $$a(n)=48a(n-1)-512a(n-2).$$\n- With the convention $a(0)=0$, the following identity holds in $\\mathbb{Q}[[X]]$.\n  $$\\sum_{n\\ge 0} a(n)X^n=\\frac{X(11-464X+3840X^2)}{(1-16X)(1-32X)}.$$\n  The denominator has constant term $1$, so the quotient uses its formal inverse.",
+          "title": "Four-column king-array counts in Hardin’s OEIS A233164",
+          "value": "The formulas give an all-height enumeration of four-column arrays with king-move exclusions and the specified row-major normalization."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $n\\times 4$ 数组的个数，数组元素均取自 $\\{0,\\ldots,7\\}$。\n\n- 左上角元素为 $0$。\n- 横向、纵向或沿任一对角线方向相邻的两个格子，元素互不相同且和不等于 $7$。\n- 按从上到下逐行、每行从左到右的顺序读取数组。每次出现 $2$、$3$、$4$、$5$ 或 $6$ 时，其严格前方至少出现过一个 $1$。每次出现 $3$、$4$ 或 $5$ 时，其严格前方至少出现过一个 $2$。每次出现 $4$ 时，其严格前方至少出现过一个 $3$。\n\n这些计数是否同时满足以下各项？\n\n- $a(1)=11$、$a(2)=64$、$a(3)=1280$。\n- 对每个自然数 $n>1$，有\n  $$a(n)=4^{2n-3}(2^n+12).$$\n- 对每个自然数 $n>3$，下式在整数环 $\\mathbb{Z}$ 中成立。\n  $$a(n)=48a(n-1)-512a(n-2).$$\n- 约定 $a(0)=0$，下式在形式幂级数环 $\\mathbb{Q}[[X]]$ 中成立。\n  $$\\sum_{n\\ge 0} a(n)X^n=\\frac{X(11-464X+3840X^2)}{(1-16X)(1-32X)}.$$\n  分母的常数项为 $1$，商用分母的形式逆元定义。",
+          "title": "Hardin 的 OEIS A233164 四列王步数组计数公式",
+          "value": "这些公式给出了任意高度下的四列数组计数，邻接限制采用王步规则，颜色按规定的逐行顺序规范化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin",
+          "Colin Barker"
+        ],
+        "locator": "OEIS A233164, sequence description, initial terms and OFFSET 1,1. FORMULA, the line marked “Empirical” and the two conjectures attributed to Colin Barker on 9 October 2018.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin created the counting sequence. Colin Barker contributed the closed-form and generating-function conjectures. The empirical recurrence appears on a separate, unattributed line. TrureTuring’s cited theorem proves the full conjunction for the literal strict-precedence count.",
+        "revision": "c5d95d5267840630439a153d54a956b5c85f45f6",
+        "sha256": "054db7f338d001200420bbe6444825e1bce196bb5d746211a229caa799b9d396"
+      },
+      "state": "preparing",
+      "target_digest": "849d32a690e4aab682d05006101d57684fa8f6cb4d2a1140fd52a6c9c23e8d0b"
+    }
+  }
 }
