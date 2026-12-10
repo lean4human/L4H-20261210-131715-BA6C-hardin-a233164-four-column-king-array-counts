@@ -32,11 +32,11 @@
         "locator": "OEIS A233164, sequence description, initial terms and OFFSET 1,1. FORMULA, the line marked “Empirical” and the two conjectures attributed to Colin Barker on 9 October 2018.",
         "path": "README.md",
         "prior_credit": "R. H. Hardin created the counting sequence. Colin Barker contributed the closed-form and generating-function conjectures. The empirical recurrence appears on a separate, unattributed line. TrureTuring’s cited theorem proves the full conjunction for the literal strict-precedence count.",
-        "revision": "c5d95d5267840630439a153d54a956b5c85f45f6",
-        "sha256": "054db7f338d001200420bbe6444825e1bce196bb5d746211a229caa799b9d396"
+        "revision": "de46d721df7061680d09215d0433ffbba0a14581",
+        "sha256": "7a62ccbf5cbfbf23e0f83d69b06be1eb04e132e189c3c92659d5220794286b6f"
       },
       "state": "preparing",
-      "target_digest": "849d32a690e4aab682d05006101d57684fa8f6cb4d2a1140fd52a6c9c23e8d0b"
+      "target_digest": "a80ec6180bf4fa4228150fb0128a0ff42ecb28565bdf012cd0b9f53dbea29afa"
     }
   }
 }
