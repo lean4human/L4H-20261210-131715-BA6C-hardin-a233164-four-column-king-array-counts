@@ -1,0 +1,136 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times 4$ arrays with entries in $\\{0,\\ldots,7\\}$ that satisfy the following conditions.",
+      "id": "array-domain",
+      "lean_fragment": "private def a (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin 4 → Fin 8 => Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The top-left entry is $0$.",
+      "id": "top-left",
+      "lean_fragment": "private def Legal {n : ℕ} (A : Fin n × Fin 4 → Fin 8) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n  (∀ i, rowLegal (fun j => A (i,j))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Entries in cells adjacent horizontally, vertically, or along either diagonal are distinct and do not sum to $7$.",
+      "id": "neighbor-exclusions",
+      "lean_fragment": "private def rowLegal (c : Row) : Prop :=\n  ∀ j : Fin 3, c j.castSucc ≠ c j.succ ∧ (c j.castSucc).val + (c j.succ).val ≠ 7\n\nprivate def bonds (c d : Row) : Prop :=\n  (∀ j, c j ≠ d j ∧ (c j).val + (d j).val ≠ 7) ∧\n    (∀ j : Fin 3,\n      (c j.castSucc ≠ d j.succ ∧ (c j.castSucc).val + (d j.succ).val ≠ 7) ∧\n      (c j.succ ≠ d j.castSucc ∧ (c j.succ).val + (d j.castSucc).val ≠ 7))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Read the rows from top to bottom and each row from left to right. Every occurrence of $2$, $3$, $4$, $5$ or $6$ has a $1$ strictly earlier in this order. Every occurrence of $3$, $4$ or $5$ has a $2$ strictly earlier, and every occurrence of $4$ has a $3$ strictly earlier.",
+      "id": "row-major-one",
+      "lean_fragment": "private def hardinA233164Normal {n : ℕ} (A : Fin n × Fin 4 → Fin 8) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4 ∨ A p = 5 ∨ A p = 6) →\n      ∃ q, 4*q.1.val + q.2.val < 4*p.1.val + p.2.val ∧ A q = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Read the rows from top to bottom and each row from left to right. Every occurrence of $2$, $3$, $4$, $5$ or $6$ has a $1$ strictly earlier in this order. Every occurrence of $3$, $4$ or $5$ has a $2$ strictly earlier, and every occurrence of $4$ has a $3$ strictly earlier.",
+      "id": "row-major-two",
+      "lean_fragment": "    ((A p = 3 ∨ A p = 4 ∨ A p = 5) →\n      ∃ q, 4*q.1.val + q.2.val < 4*p.1.val + p.2.val ∧ A q = 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Read the rows from top to bottom and each row from left to right. Every occurrence of $2$, $3$, $4$, $5$ or $6$ has a $1$ strictly earlier in this order. Every occurrence of $3$, $4$ or $5$ has a $2$ strictly earlier, and every occurrence of $4$ has a $3$ strictly earlier.",
+      "id": "row-major-three",
+      "lean_fragment": "    (A p = 4 → ∃ q, 4*q.1.val + q.2.val < 4*p.1.val + p.2.val ∧ A q = 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The array has free boundaries, with no adjacency across opposite edges. Colours may be absent. Count each array satisfying the stated conditions once, with no further identification under relabelling.",
+      "id": "boundary-and-counting",
+      "lean_fragment": "private def Legal {n : ℕ} (A : Fin n × Fin 4 → Fin 8) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n  (∀ i, rowLegal (fun j => A (i,j))) ∧\n  (∀ (i : Fin n) (h : i.val+1<n), bonds (fun j => A (i,j))\n    (fun j => A (⟨i.val+1,h⟩,j))) ∧ hardinA233164Normal A\n\nprivate instance {n : ℕ} (A : Fin n × Fin 4 → Fin 8) : Decidable (hardinA233164Normal A) :=\n  inferInstanceAs (Decidable (∀ _, (_ → _) ∧ (_ → _) ∧ (_ → _)))\nprivate instance {n : ℕ} (A : Fin n × Fin 4 → Fin 8) : Decidable (Legal A) :=\n  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))\n\n/-- Literal array count, zero at height zero. -/\nprivate def a (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin 4 → Fin 8 => Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- $a(1)=11$, $a(2)=64$ and $a(3)=1280$.",
+      "id": "initial-terms",
+      "lean_fragment": "    a 1 = 11 ∧ a 2 = 64 ∧ a 3 = 1280 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every natural number $n>1$,\n  $$a(n)=4^{2n-3}(2^n+12).$$",
+      "id": "barker-closed-form",
+      "lean_fragment": "    (∀ n : ℕ, 1 < n → a n = 4^(2*n-3)*(2^n+12)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every natural number $n>3$, the following equality holds in $\\mathbb{Z}$.\n  $$a(n)=48a(n-1)-512a(n-2).$$",
+      "id": "empirical-recurrence",
+      "lean_fragment": "    (∀ n : ℕ, 3 < n → (a n : ℤ) = 48*a (n-1)-512*a (n-2)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- With the convention $a(0)=0$, the following identity holds in $\\mathbb{Q}[[X]]$.\n  $$\\sum_{n\\ge 0} a(n)X^n=\\frac{X(11-464X+3840X^2)}{(1-16X)(1-32X)}.$$\n  The denominator has constant term $1$, so the quotient uses its formal inverse.",
+      "id": "ordinary-generating-function",
+      "lean_fragment": "    (PowerSeries.mk fun n => (a n : ℚ)) =\n      X*(11-464*X+3840*X^2)*((1-16*X)*(1-32*X))⁻¹",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-de46d721df7061680d09215d0433ffbba0a14581",
+  "reading": {
+    "en": {
+      "contribution": "This target records the literal count, three initial values, the closed form from height two, the integer recurrence from height four, and an equality of rational formal power series. The series starts with a zero coefficient at height zero.",
+      "credit": "R. H. Hardin entered the sequence in December 2013. Colin Barker contributed the closed form and generating function conjectures in October 2018. The empirical recurrence is listed separately without attribution. The cited Trureturing theorem proves the full conjunction with strict row order.",
+      "motivation": "The four-column OEIS sequence enumerates arrays of arbitrary positive height. The values come in complementary pairs, and the precedence rules govern which values can appear earlier in the row order.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 4$ arrays with entries in $\\{0,\\ldots,7\\}$ that satisfy the following conditions.\n\n- The top-left entry is $0$.\n- Entries in cells adjacent horizontally, vertically, or along either diagonal are distinct and do not sum to $7$.\n- Read the rows from top to bottom and each row from left to right. Every occurrence of $2$, $3$, $4$, $5$ or $6$ has a $1$ strictly earlier in this order. Every occurrence of $3$, $4$ or $5$ has a $2$ strictly earlier, and every occurrence of $4$ has a $3$ strictly earlier.\n\nAre all of the following true for these counts?\n\n- $a(1)=11$, $a(2)=64$ and $a(3)=1280$.\n- For every natural number $n>1$,\n  $$a(n)=4^{2n-3}(2^n+12).$$\n- For every natural number $n>3$, the following equality holds in $\\mathbb{Z}$.\n  $$a(n)=48a(n-1)-512a(n-2).$$\n- With the convention $a(0)=0$, the following identity holds in $\\mathbb{Q}[[X]]$.\n  $$\\sum_{n\\ge 0} a(n)X^n=\\frac{X(11-464X+3840X^2)}{(1-16X)(1-32X)}.$$\n  The denominator has constant term $1$, so the quotient uses its formal inverse.",
+      "title": "Four-column king-array counts in Hardin’s OEIS A233164"
+    },
+    "zh": {
+      "contribution": "本题记录逐个数组计数、前三项、从第二项开始的闭式、从第四项开始的整数递推，以及有理形式幂级数恒等式。幂级数的常数项为零。",
+      "credit": "哈丁于二零一三年十二月登记该数列。科林·巴克于二零一八年十月提出闭式和生成函数猜想。经验递推单列且未署名。所引 Trureturing 定理在严格逐行先后约定下证明了完整命题。",
+      "motivation": "整数数列在线百科全书的这一条目关注固定四列而高度任意的数组计数。元素分成互补的数对，颜色按规定的先后关系逐行读取。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $n\\times 4$ 数组的个数，数组元素均取自 $\\{0,\\ldots,7\\}$。\n\n- 左上角元素为 $0$。\n- 横向、纵向或沿任一对角线方向相邻的两个格子，元素互不相同且和不等于 $7$。\n- 按从上到下逐行、每行从左到右的顺序读取数组。每次出现 $2$、$3$、$4$、$5$ 或 $6$ 时，其严格前方至少出现过一个 $1$。每次出现 $3$、$4$ 或 $5$ 时，其严格前方至少出现过一个 $2$。每次出现 $4$ 时，其严格前方至少出现过一个 $3$。\n\n这些计数是否同时满足以下各项？\n\n- $a(1)=11$、$a(2)=64$、$a(3)=1280$。\n- 对每个自然数 $n>1$，有\n  $$a(n)=4^{2n-3}(2^n+12).$$\n- 对每个自然数 $n>3$，下式在整数环 $\\mathbb{Z}$ 中成立。\n  $$a(n)=48a(n-1)-512a(n-2).$$\n- 约定 $a(0)=0$，下式在形式幂级数环 $\\mathbb{Q}[[X]]$ 中成立。\n  $$\\sum_{n\\ge 0} a(n)X^n=\\frac{X(11-464X+3840X^2)}{(1-16X)(1-32X)}.$$\n  分母的常数项为 $1$，商用分母的形式逆元定义。",
+      "title": "Hardin 的 OEIS A233164 四列王步数组计数公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-131715-BA6C-hardin-a233164-four-column-king-array-counts",
+  "review_scope": {
+    "boundary_cases": "The source offset starts at one. At height zero the top-left existential fails and gives zero in the series. Consecutive rows and columns stay within the array.",
+    "correspondence": {
+      "conclusion": "The positive proposition conjoins the three initial values, the universal closed form, the universal integer recurrence and the full rational formal-series identity.",
+      "correspondence": "Complementary entries at a bond are precisely pairs summing to seven. The rank of each cell orders the positions by row and then column, and filtered cardinality counts the admissible arrays individually.",
+      "definitions": "A finite function assigns one of eight values to each cell. The target filters these functions by the first-cell, edge and strict row-major conditions before taking their cardinality.",
+      "hypotheses": "The array has free boundaries and exactly four columns. The closed form starts at height two, and the integer recurrence starts at height four.",
+      "reviewer": "site-review-TjLkmO4HmTEc-z-zc_2JxRedgScKmSJAoNQ2y0DlUFQ",
+      "scope": "The fixed dossier groups the two dated conjectures and the empirical recurrence for the same sequence with the three displayed initial values. The source interpretation permits absent values and uses ordinary free boundaries.",
+      "source_statement": "Hardin's OEIS entry specifies the normalized four-column count and data. Its formula section records the empirical recurrence separately from Barker's two conjectures."
+    },
+    "dependencies": "The counting predicate and the conclusion are defined in the frozen target with Mathlib. The cited Trureturing result at the registered revision is the separate proof source.",
+    "domains": "Heights and array counts are natural numbers. The recurrence is asserted over the integers, and the coefficient sequence of the formal series is cast to the rationals.",
+    "nonvacuity": "The source displays positive initial counts and explicit arrays. The formula domains include every height from two or four onward, respectively, and the series covers every coefficient.",
+    "preparer": "site-publication-de46d721df7061680d09215d0433ffbba0a14581",
+    "reviewer": "site-review-TjLkmO4HmTEc-z-zc_2JxRedgScKmSJAoNQ2y0DlUFQ",
+    "source_sha256": "7a62ccbf5cbfbf23e0f83d69b06be1eb04e132e189c3c92659d5220794286b6f",
+    "target_digest": "a80ec6180bf4fa4228150fb0128a0ff42ecb28565bdf012cd0b9f53dbea29afa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin",
+      "Colin Barker"
+    ],
+    "locator": "OEIS A233164, sequence description, initial terms and OFFSET 1,1. FORMULA, the line marked “Empirical” and the two conjectures attributed to Colin Barker on 9 October 2018.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin created the counting sequence. Colin Barker contributed the closed-form and generating-function conjectures. The empirical recurrence appears on a separate, unattributed line. TrureTuring’s cited theorem proves the full conjunction for the literal strict-precedence count.",
+    "revision": "de46d721df7061680d09215d0433ffbba0a14581",
+    "sha256": "7a62ccbf5cbfbf23e0f83d69b06be1eb04e132e189c3c92659d5220794286b6f"
+  },
+  "source_digest": "7a62ccbf5cbfbf23e0f83d69b06be1eb04e132e189c3c92659d5220794286b6f",
+  "sources": {
+    "README.md": {
+      "sha256": "7a62ccbf5cbfbf23e0f83d69b06be1eb04e132e189c3c92659d5220794286b6f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- Literal four-column arrays with free boundaries. -/\nprivate abbrev Row := Fin 4 → Fin 8\n\nprivate def rowLegal (c : Row) : Prop :=\n  ∀ j : Fin 3, c j.castSucc ≠ c j.succ ∧ (c j.castSucc).val + (c j.succ).val ≠ 7\n\nprivate def bonds (c d : Row) : Prop :=\n  (∀ j, c j ≠ d j ∧ (c j).val + (d j).val ≠ 7) ∧\n    (∀ j : Fin 3,\n      (c j.castSucc ≠ d j.succ ∧ (c j.castSucc).val + (d j.succ).val ≠ 7) ∧\n      (c j.succ ≠ d j.castSucc ∧ (c j.succ).val + (d j.castSucc).val ≠ 7))\n\nprivate instance (c : Row) : Decidable (rowLegal c) := inferInstanceAs (Decidable (∀ _, _ ∧ _))\nprivate instance (c d : Row) : Decidable (bonds c d) :=\n  inferInstanceAs (Decidable ((∀ _, _ ∧ _) ∧ (∀ _, (_ ∧ _) ∧ (_ ∧ _))))\n\nprivate def hardinA233164Normal {n : ℕ} (A : Fin n × Fin 4 → Fin 8) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4 ∨ A p = 5 ∨ A p = 6) →\n      ∃ q, 4*q.1.val + q.2.val < 4*p.1.val + p.2.val ∧ A q = 1) ∧\n    ((A p = 3 ∨ A p = 4 ∨ A p = 5) →\n      ∃ q, 4*q.1.val + q.2.val < 4*p.1.val + p.2.val ∧ A q = 2) ∧\n    (A p = 4 → ∃ q, 4*q.1.val + q.2.val < 4*p.1.val + p.2.val ∧ A q = 3)\n\nprivate def Legal {n : ℕ} (A : Fin n × Fin 4 → Fin 8) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n  (∀ i, rowLegal (fun j => A (i,j))) ∧\n  (∀ (i : Fin n) (h : i.val+1<n), bonds (fun j => A (i,j))\n    (fun j => A (⟨i.val+1,h⟩,j))) ∧ hardinA233164Normal A\n\nprivate instance {n : ℕ} (A : Fin n × Fin 4 → Fin 8) : Decidable (hardinA233164Normal A) :=\n  inferInstanceAs (Decidable (∀ _, (_ → _) ∧ (_ → _) ∧ (_ → _)))\nprivate instance {n : ℕ} (A : Fin n × Fin 4 → Fin 8) : Decidable (Legal A) :=\n  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))\n\n/-- Literal array count, zero at height zero. -/\nprivate def a (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin 4 → Fin 8 => Legal A)).card\n\nopen PowerSeries in\ndef wishpool_target_prop : Prop :=\n    a 1 = 11 ∧ a 2 = 64 ∧ a 3 = 1280 ∧\n    (∀ n : ℕ, 1 < n → a n = 4^(2*n-3)*(2^n+12)) ∧\n    (∀ n : ℕ, 3 < n → (a n : ℤ) = 48*a (n-1)-512*a (n-2)) ∧\n    (PowerSeries.mk fun n => (a n : ℚ)) =\n      X*(11-464*X+3840*X^2)*((1-16*X)*(1-32*X))⁻¹\n",
+    "state": "preparing",
+    "target_digest": "a80ec6180bf4fa4228150fb0128a0ff42ecb28565bdf012cd0b9f53dbea29afa"
+  },
+  "target_id": "proposition"
+}
