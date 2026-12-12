@@ -24,6 +24,30 @@
           "value": "这些公式给出了任意高度下的四列数组计数，邻接限制采用王步规则，颜色按规定的逐行顺序规范化。"
         }
       },
+      "review": {
+        "boundary_cases": "The source offset starts at one. At height zero the top-left existential fails and gives zero in the series. Consecutive rows and columns stay within the array.",
+        "correspondence": {
+          "conclusion": "The positive proposition conjoins the three initial values, the universal closed form, the universal integer recurrence and the full rational formal-series identity.",
+          "correspondence": "Complementary entries at a bond are precisely pairs summing to seven. The rank of each cell orders the positions by row and then column, and filtered cardinality counts the admissible arrays individually.",
+          "definitions": "A finite function assigns one of eight values to each cell. The target filters these functions by the first-cell, edge and strict row-major conditions before taking their cardinality.",
+          "hypotheses": "The array has free boundaries and exactly four columns. The closed form starts at height two, and the integer recurrence starts at height four.",
+          "reviewer": "site-review-TjLkmO4HmTEc-z-zc_2JxRedgScKmSJAoNQ2y0DlUFQ",
+          "scope": "The fixed dossier groups the two dated conjectures and the empirical recurrence for the same sequence with the three displayed initial values. The source interpretation permits absent values and uses ordinary free boundaries.",
+          "source_statement": "Hardin's OEIS entry specifies the normalized four-column count and data. Its formula section records the empirical recurrence separately from Barker's two conjectures."
+        },
+        "dependencies": "The counting predicate and the conclusion are defined in the frozen target with Mathlib. The cited Trureturing result at the registered revision is the separate proof source.",
+        "domains": "Heights and array counts are natural numbers. The recurrence is asserted over the integers, and the coefficient sequence of the formal series is cast to the rationals.",
+        "evidence": {
+          "audit_sha256": "bd143c2c40e00e4c3034b77b016aacde1abf1fa19f039bd5d13566929e2be35a",
+          "owner_pull_request": 2,
+          "proposal_sha256": "bf65928ec80a507563d561f3e4afd0fafd021a108fc32de81121421b85849fcf"
+        },
+        "nonvacuity": "The source displays positive initial counts and explicit arrays. The formula domains include every height from two or four onward, respectively, and the series covers every coefficient.",
+        "preparer": "site-publication-de46d721df7061680d09215d0433ffbba0a14581",
+        "reviewer": "site-review-TjLkmO4HmTEc-z-zc_2JxRedgScKmSJAoNQ2y0DlUFQ",
+        "source_sha256": "7a62ccbf5cbfbf23e0f83d69b06be1eb04e132e189c3c92659d5220794286b6f",
+        "target_digest": "a80ec6180bf4fa4228150fb0128a0ff42ecb28565bdf012cd0b9f53dbea29afa"
+      },
       "source": {
         "authors": [
           "R. H. Hardin",
@@ -35,7 +59,7 @@
         "revision": "de46d721df7061680d09215d0433ffbba0a14581",
         "sha256": "7a62ccbf5cbfbf23e0f83d69b06be1eb04e132e189c3c92659d5220794286b6f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a80ec6180bf4fa4228150fb0128a0ff42ecb28565bdf012cd0b9f53dbea29afa"
     }
   }
